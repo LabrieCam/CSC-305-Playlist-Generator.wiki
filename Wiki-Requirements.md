@@ -1,16 +1,5 @@
 Welcome to the CSC-305-Playlist-Generator wiki! Here are the requirements for the project Wiki:
 
-Creating a Wiki
-
-Navigate to Your Repository: Go to your GitHub repository where you want to create the documentation.
-Access the Wiki Tab: Click on the "Wiki" tab at the top of your repository.
-Create the First Page: If it's your first time, GitHub will prompt you to create the first page of your Wiki. Click "Create the first page."
-Outline and Titles: Start by creating a clear structure using the outline you developed. Create separate pages for different sections like "Requirements," "Architecture," "User Guides," etc.
-Page Links: Use Markdown to link between pages for easy navigation. For example:  [Architecture](https://github.com/your-repo/wiki/Architecture)
-Adding Content
-
-Write clear, concise content for each page, using plain language and avoiding unnecessary jargon. Use generative AI to help refine each section. Upload images, flowcharts, and screenshots to the Wiki. Use Markdown to embed these visuals. 
-
 Follow this 305Soft Wiki outline:
 
 A. Overview
