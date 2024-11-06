@@ -56,7 +56,75 @@ This section will describe the user flow, guiding a user from prompt entry throu
 
 
 
+## D. Database Schema
 
+**Purpose: **  
+# Database Schema
+
+## Purpose
+
+This document details the structure of the Firestore database used in the ampl.fy app. It provides a comprehensive overview of the collections, documents, and fields, along with their data types and relationships.
+
+---
+
+## Database Diagram
+
+
+
+
+## Collections and Documents
+
+### 1. `users` Collection
+
+- **Document ID:** 
+  - **Fields:**
+    - `user_id`: 
+    - `name`: 
+    - `email`: 
+    - `created_at`: 
+
+### 2. `daily_playlists` Collection
+
+- **Document ID:** 
+  - **Fields:**
+    - `daily_image`: 
+    - `daily_name`: 
+    - `daily_time`: 
+    - `daily_url`: 
+    - `user`: Reference 
+
+### 3. `playlists` Collection
+
+- **Document ID:** 
+  - **Fields:**
+    - `playlist_name`: 
+    - `tracks`: 
+    - `created_by`: 
+    - `created_at`: 
+---
+
+## Fields and Data Types
+
+- **`daily_image`:** 
+  URL pointing to the storage location of the daily playlist image.
+
+- **`daily_name`:** 
+  The name of the daily playlist.
+
+- **`daily_time`:** 
+  The time when the daily playlist was created or last updated.
+
+- **`daily_url`:** 
+  URL linking to the daily playlist.
+
+- **`user`:** 
+  A reference to the user document associated with the daily playlist.
+
+---
+
+## JSON Schema
+
+Below is the JSON schema following the 305Soft standard for the `daily_playlists` collection:
 
 
 
