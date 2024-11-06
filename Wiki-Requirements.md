@@ -1,3 +1,63 @@
+# AMPL.FY (Playlist Generator)
+## A. Overview
+
+### Project Name: AMPL.FY
+
+### Purpose:
+The goal of AMPL.FY is to generate and import custom playlists to Spotify based on user prompts. By combining OpenAI's capabilities with Spotify's music catalog, AMPL.FY offers an easy, prompt-driven way to create playlists tailored to any mood or theme.
+
+### Brief Description:
+AMPL.FY allows users to enter prompts that guide the app in generating song lists. Using OpenAI, AMPL.FY interprets the prompt to create a curated playlist of songs, identified by unique Spotify IDs. The playlist is created within the app and then uploaded to Spotify, allowing users to enjoy their custom mixes seamlessly.
+
+### Main Features:
+
+**Spotify Integration:** Playlists are uploaded directly to Spotify.
+**OpenAI Integration:** AI-powered song recommendations based on user prompts.
+**Daily Playlist Generation:** Users can access a new playlist every day based on varied prompts.
+**Saved Playlists:** Store playlists within the app for easy access.
+**User Profile:** Users can create a profile that includes a birthday field, profile picture options, and toggles for explicit and copyright-protected content.
+
+### Technologies Used:
+
+**Frontend:** FlutterFlow, for app and UI development.
+**Backend:** Firebase, handling data storage and user authentication.
+
+## B. Architecture
+
+### Purpose:
+This section outlines the app's architecture, detailing the frontend and backend structure and how the different components interact.
+
+### Architecture Diagram:
+To be included: A visual diagram showing the interaction between the frontend (user interface on FlutterFlow), backend (Firebase for data storage and management), and third-party integrations (OpenAI for song selection and Spotify for playlist uploading).
+
+### Frontend Architecture:
+The frontend, built with FlutterFlow, includes:
+
+- A User Interface layer, managing prompts, playlist display, and user profile customization.
+- State Management components to handle playlist generation and storage.
+
+### Backend Architecture:
+The backend, powered by Firebase, includes:
+
+- **User Authentication**: Securing user profiles, including login and signup features.
+- **Data Storage**: Firestore database for storing saved playlists, user preferences, and profile details.
+- **External APIs**: Interfaces with OpenAI for song suggestions and Spotify for playlist creation and uploading.
+
+## C. UX Flow
+
+**Purpose:**
+This section will describe the user flow, guiding a user from prompt entry through playlist generation and uploading to Spotify. The UX flow will cover main interactions, including:
+
+- **Prompt Entry**: Users enter a prompt that reflects their desired playlist theme or mood.
+- **Playlist Generation**: The app uses OpenAI to create a song list based on the prompt.
+- **Playlist Display and Editing**: Users view and customize the generated playlist in the app.
+- **Playlist Upload**: Users save and upload the playlist to Spotify.
+- **Profile Management**: Users manage their profile, adjusting settings and viewing saved playlists.
+
+
+
+
+
 Welcome to the CSC-305-Playlist-Generator wiki! Here are the requirements for the project Wiki:
 
 Follow this 305Soft Wiki outline:
