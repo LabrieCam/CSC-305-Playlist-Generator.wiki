@@ -58,6 +58,18 @@ This section will describe the user flow, guiding a user from prompt entry throu
 
 
 
+
+
+
+
+
+
+
+
+BELOW IS THE REQUIREMENTS!!!
+
+
+
 Welcome to the CSC-305-Playlist-Generator wiki! Here are the requirements for the project Wiki:
 
 Follow this 305Soft Wiki outline:
