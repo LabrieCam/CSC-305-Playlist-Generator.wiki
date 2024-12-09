@@ -127,6 +127,24 @@ This document details the structure of the Firestore database used in the ampl.f
 Below is the JSON schema following the 305Soft standard for the `daily_playlists` collection:
 
 
+### E. Metrics
+
+#### Metrics Description - HEART Framework
+
+**1. Happiness: Net Promoter Score (NPS)**  
+- **Process:**  
+  - Periodically send NPS surveys, especially after key user interactions like playlist generation or subscription renewal.  
+  - Embed surveys within the app to improve accessibility and completion rates.  
+
+- **Scoring:**  
+  - **Promoters:** Scores of 9-10  
+  - **Passives:** Scores of 7-8  
+  - **Detractors:** Scores of 0-6  
+
+- **Calculation Formula:**  
+
+
+
 
 
 
