@@ -365,7 +365,7 @@ Remote Configuration. If Remote Configuration is used with your app, then descri
      - **Purpose:** Creates an AI-curated playlist based on a genre or mood.
 
 - **Code Documentation:**
-  Each function is commented to explain its logic, parameters, and possible errors. Helper functions like `getUserProfile`, `normalizeSongData`, and `searchSpotifyForTracks` are modular and reusable.
+  Each function is commented to explain its logic, parameters, and possible errors. Helper functions like `getAccountProfile`, `getSongData`, and `searchSpotifyForTracks` are modular and reusable.
 
 - **Deployment:**
   - Cloud Functions are deployed using the Firebase CLI with the command:
