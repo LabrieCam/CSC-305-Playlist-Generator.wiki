@@ -236,6 +236,93 @@ Below is the JSON schema following the 305Soft standard for the `daily_playlists
 Firebase Analytics dashboards can be used to visualize the frequency of these events, identify patterns in user behavior, and refine features based on user engagement insights.
 
 
+### F. API Documentation
+
+#### Purpose
+This section documents the Web APIs and Cloud Functions used in the app, including endpoints, request methods, data formats, and authentication mechanisms.
+
+---
+
+#### API Endpoints
+
+1. **`/login`**
+   - **Method:** `GET`
+   - **Description:** Redirects users to Spotify's login page for OAuth authentication.
+   - **Response:** Redirects to Spotify's authorization page with the required scopes.
+   - **Authentication:** Not required.
+
+2. **`/callback`**
+   - **Method:** `GET`
+   - **Description:** Spotify's OAuth callback endpoint for exchanging authorization code for access and refresh tokens.
+   - **Request Parameters:**
+     - `code` (Query String): The authorization code from Spotify.
+   - **Response:**
+     ```json
+     {
+       "access_token": "<ACCESS_TOKEN>",
+       "refresh_token": "<REFRESH_TOKEN>"
+     }
+     ```
+   - **Authentication:** Required; uses the authorization code.
+
+3. **`/refreshToken`**
+   - **Method:** `GET`
+   - **Description:** Refreshes the Spotify access token using the refresh token.
+   - **Request Parameters:**
+     - `refreshToken` (Query String): The user's refresh token.
+   - **Response:**
+     ```json
+     {
+       "access_token": "<NEW_ACCESS_TOKEN>",
+       "expires_in": 3600
+     }
+     ```
+   - **Authentication:** Required; uses the refresh token.
+
+4. **`/generateDailyPlaylist`**
+   - **Method:** `GET`
+   - **Description:** Generates a daily playlist for a given genre.
+   - **Request Parameters:**
+     - `genre` (Query String): The music genre for the playlist (e.g., "pop").
+     - `accessToken` (Query String): The Spotify access token.
+     - `filterExplicit` (Query String, optional): `true` or `false` to filter explicit songs.
+   - **Response:**
+     ```json
+     {
+       "playlistLink": "https://open.spotify.com/playlist/<PLAYLIST_ID>"
+     }
+     ```
+   - **Authentication:** Required; uses the Spotify access token.
+
+5. **`/AIPlaylist`**
+   - **Method:** `GET`
+   - **Description:** Generates an AI-curated playlist based on a genre or mood.
+   - **Request Parameters:**
+     - `genreOrMood` (Query String): The mood or genre for the playlist (e.g., "chill").
+     - `accessToken` (Query String): The Spotify access token.
+     - `filterExplicit` (Query String, optional): `true` or `false` to filter explicit songs.
+   - **Response:**
+     ```json
+     {
+       "playlistLink": "https://open.spotify.com/playlist/<PLAYLIST_ID>"
+     }
+     ```
+   - **Authentication:** Required; uses the Spotify access token.
+
+---
+
+#### Request and Response Formats
+
+- **Headers:**
+  - `Authorization`: Bearer token for Spotify access token.
+  - `Content-Type`: `application/json` for POST requests.
+
+- **Request Body Example (`POST` requests):**
+  ```json
+  {
+    "genreOrMood": "chill",
+    "filterExplicit": true
+  }
 
 
 
