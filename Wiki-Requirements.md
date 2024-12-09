@@ -326,7 +326,69 @@ This section documents the Web APIs and Cloud Functions used in the app, includi
 
 
 
+### G. Backend Services
 
+#### Purpose
+This section outlines the backend services integrated into the app, including authentication methods, cloud functions, database security, metrics collection, and remote configuration.
+
+---
+
+#### Authentication
+
+- **Configuration:**
+  - The app uses **Spotify OAuth 2.0** for user authentication.
+  - Access tokens and refresh tokens are securely retrieved and used to authenticate API requests to Spotify.
+  - Users are redirected to Spotify’s login page, where they grant the app permissions to create and manage playlists.
+
+- **Authentication Flow:**
+  1. The `/login` endpoint redirects users to Spotify's authorization page.
+  2. After successful login, Spotify redirects the user to the `/callback` endpoint with an authorization code.
+  3. The app exchanges the code for an access token and refresh token.
+  4. The refresh token is used to retrieve new access tokens when the current one expires.
+
+- **Custom Integrations:**
+  - OpenAI API integration requires an API key passed in the `Authorization` header.
+  - Tokens and sensitive keys are stored securely in environment variables.
+
+---
+
+#### Cloud Functions
+
+- **Overview:**
+  The app uses several Cloud Functions deployed via Firebase Functions to handle backend operations. Each function has a specific trigger and is optimized for its purpose.
+
+- **Functions Used:**
+
+  1. **`/login`:**
+     - **Trigger:** HTTP GET request.
+     - **Purpose:** Redirects users to Spotify's login page for OAuth authentication.
+
+  2. **`/callback`:**
+     - **Trigger:** HTTP GET request.
+     - **Purpose:** Handles the OAuth callback, exchanging the authorization code for an access token and refresh token.
+
+  3. **`/refreshToken`:**
+     - **Trigger:** HTTP GET request.
+     - **Purpose:** Refreshes the Spotify access token using the stored refresh token.
+
+  4. **`/generateDailyPlaylist`:**
+     - **Trigger:** HTTP GET request.
+     - **Purpose:** Generates a daily playlist for a specified genre using OpenAI and Spotify APIs.
+
+  5. **`/AIPlaylist`:**
+     - **Trigger:** HTTP GET request.
+     - **Purpose:** Creates an AI-curated playlist based on a genre or mood.
+
+- **Code Documentation:**
+  Each function is commented to explain its logic, parameters, and possible errors. Helper functions like `getUserProfile`, `normalizeSongData`, and `searchSpotifyForTracks` are modular and reusable.
+
+- **Deployment:**
+  - Cloud Functions are deployed using the Firebase CLI with the command:
+    ```
+    firebase deploy --only functions
+    ```
+
+---
 
 
 ***
