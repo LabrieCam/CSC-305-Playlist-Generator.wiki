@@ -179,6 +179,61 @@ Below is the JSON schema following the 305Soft standard for the `daily_playlists
 - Monitor error rates and identify potential usability barriers.  
 - Conduct user testing to ensure intuitive design and functionality. 
 
+#### Metrics Collection
+
+**Tools Used:**  
+- **Firebase Analytics:** Logs user events (e.g., playlist generation, revisit rate, profile completion).  
+- **Firestore Database:** Stores user-specific metrics for detailed analysis.
+
+
+### Firebase Events in Metrics
+
+#### Key Events and Their Relevance
+1. **`screen_view`**  
+   - Tracks app screen navigation to identify popular features.  
+   - Relevant for **Engagement** and **Task Success Rate**.  
+
+2. **`OpenPlaylist_launch_u_r_l`**  
+   - Logs instances where users open a playlist link.  
+   - Relevant for **Playlist Revisit Rate** under **Engagement**.  
+
+3. **`user_engagement`**  
+   - Captures user activity duration in the app.  
+   - Relevant for **Retention** and **Engagement**.  
+
+4. **`D_SELECT_COMP_OpenPlaylist_ON_TAP`**  
+   - Logs when users select and open a specific playlist.  
+   - Relevant for **Playlist Revisit Rate** and **Task Success Rate**.  
+
+5. **`session_start`**  
+   - Tracks when a session starts.  
+   - Relevant for **Retention** and DAU tracking.  
+
+6. **`SAVED_PLAYLISTS_savedPlaylists_ON_INIT_S`**  
+   - Tracks when saved playlists are initialized or displayed.  
+   - Relevant for **Engagement** and **Task Success Rate**.  
+
+7. **`SIGN_OUT`**  
+   - Logs user logouts.  
+   - Provides insights into user dissatisfaction or session trends.  
+
+8. **`GOLDEN_COMPLETE_PAGE_viewPlaylist_ON_TAP`**  
+   - Tracks user interactions with the playlist view page.  
+   - Relevant for **Engagement** and **Task Success Rate**.  
+
+---
+
+#### How Events Relate to Metrics
+| **Metric**              | **Firebase Events Used**                                         | **Purpose**                                                                                                                                           |
+|--------------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Happiness (NPS)**      | -                                                              | Collected through surveys, not directly tied to Firebase events.                                                                                      |
+| **Engagement**           | `OpenPlaylist_launch_u_r_l`, `user_engagement`, `D_SELECT_COMP_OpenPlaylist_ON_TAP` | Tracks user interaction with playlists and their ongoing engagement.                                                                                  |
+| **Adoption**             | `session_start`, `SAVED_PLAYLISTS_savedPlaylists_ON_INIT_S`    | Measures new user registrations and onboarding process completion.                                                                                    |
+| **Retention**            | `session_start`, `SIGN_OUT`                                    | Tracks user return rates and session activity over time.                                                                                              |
+| **Task Success Rate**    | `D_SELECT_COMP_OpenPlaylist_ON_TAP`, `GOLDEN_COMPLETE_PAGE_viewPlaylist_ON_TAP` | Monitors how effectively users interact with and complete playlist-related tasks, such as creating, saving, and revisiting playlists.                 |
+
+#### Visualization
+Firebase Analytics dashboards can be used to visualize the frequency of these events, identify patterns in user behavior, and refine features based on user engagement insights.
 
 
 
