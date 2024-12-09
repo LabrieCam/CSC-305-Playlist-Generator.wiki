@@ -127,7 +127,7 @@ This document details the structure of the Firestore database used in the ampl.f
 Below is the JSON schema following the 305Soft standard for the `daily_playlists` collection:
 
 
-### E. Metrics
+###E. Metrics
 
 #### Metrics Description - HEART Framework
 
@@ -141,7 +141,43 @@ Below is the JSON schema following the 305Soft standard for the `daily_playlists
   - **Passives:** Scores of 7-8  
   - **Detractors:** Scores of 0-6  
 
-- **Calculation Formula:**  
+**2. Engagement: Playlist Revisit Rate**  
+- **Metric:** Measures how often users revisit their saved playlists, indicating ongoing engagement.  
+- **Target:** Achieve a **revisit rate of over 50%** of saved playlists per month.  
+- **Process:**  
+- Track playlist interactions using Firebase Analytics.  
+- Monitor events like `playlist_opened` and `playlist_deleted`.  
+- Analyze trends to understand playlist usage patterns.  
+
+---
+
+**3. Adoption: Onboarding Completion Rate**  
+- **Metric:** Tracks new user registration and onboarding completion, indicating effective user acquisition and retention during the initial stages.  
+- **Target:** **Over 80%** of users fully complete onboarding, including profile setup.  
+- **Process:**  
+- Track new user registrations with Firebase.  
+- Monitor completion of onboarding steps using `onboarding_completed` events.  
+- Analyze drop-off points to refine the onboarding experience.  
+
+---
+
+**4. Retention: Active User Rate**  
+- **Metric:** Measures the percentage of users who return to the app consistently over time.  
+- **Target:** **80% of users** return at least once a week during the first three months post-registration.  
+- **Process:**  
+- Use Firebase Analytics to monitor user login frequency.  
+- Track interactions with key features like playlist generation and saved playlist revisits.  
+- Analyze long-term usage trends to improve feature engagement.  
+
+---
+
+**5. Task Success Rate: Playlist Generation Success**  
+- **Metric:** Evaluates how efficiently users can complete primary tasks, such as generating and saving playlists.  
+- **Target:** Achieve a **task success rate of 90% or higher** within the first session.  
+- **Process:**  
+- Track events like `playlist_created` and `playlist_saved`.  
+- Monitor error rates and identify potential usability barriers.  
+- Conduct user testing to ensure intuitive design and functionality. 
 
 
 
