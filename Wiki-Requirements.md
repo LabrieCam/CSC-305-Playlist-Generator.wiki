@@ -324,31 +324,16 @@ This section documents the Web APIs and Cloud Functions used in the app, includi
     "filterExplicit": true
   }
 
+G. Backend Services
+
+Purpose: Detail the configuration and usage of various services integrated into the app.
+Authentication. Configuration and usage of Authentication, including the authentication method(s) used (e.g. email/password, Google, Facebook, etc) any custom rules or integrations
+Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code documentation, and deployment
+Database Security. Describe database security rules and how/where they are set.
+Metrics/Analytics.  Describe how all metrics are collected referring to specific services on the backend (e.g. Firebase Analytics).
+Remote Configuration. If Remote Configuration is used with your app, then describe the configurations controlled by it and the typical instances in which a component would be updated.
 
 
-### G. Backend Services
-
-#### Purpose
-This section outlines the backend services integrated into the app, including authentication methods, cloud functions, database security, metrics collection, and remote configuration.
-
----
-
-#### Authentication
-
-- **Configuration:**
-  - The app uses **Spotify OAuth 2.0** for user authentication.
-  - Access tokens and refresh tokens are securely retrieved and used to authenticate API requests to Spotify.
-  - Users are redirected to Spotify’s login page, where they grant the app permissions to create and manage playlists.
-
-- **Authentication Flow:**
-  1. The `/login` endpoint redirects users to Spotify's authorization page.
-  2. After successful login, Spotify redirects the user to the `/callback` endpoint with an authorization code.
-  3. The app exchanges the code for an access token and refresh token.
-  4. The refresh token is used to retrieve new access tokens when the current one expires.
-
-- **Custom Integrations:**
-  - OpenAI API integration requires an API key passed in the `Authorization` header.
-  - Tokens and sensitive keys are stored securely in environment variables.
 
 ---
 
