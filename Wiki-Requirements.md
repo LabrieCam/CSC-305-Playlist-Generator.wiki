@@ -127,7 +127,7 @@ This document details the structure of the Firestore database used in the ampl.f
 Below is the JSON schema following the 305Soft standard for the `daily_playlists` collection:
 
 
-###E. Metrics
+### E. Metrics
 
 #### Metrics Description - HEART Framework
 
